@@ -17,15 +17,15 @@
 ## 1. 阶段 M0：工程脚手架与共享接口契约冻结（先行解锁并行）
 
 - [ ] 1.1 [成员C] 初始化 Vite + TypeScript + Vitest 工程配置（`package.json`、`tsconfig.json`、`vite.config.ts`）与目录骨架，确保运行时零第三方依赖且严禁引入任何图片处理库
-- [ ] 1.2 [成员A] 会同成员 B、C 在 `src/types.ts` 冻结共享数据结构与函数接口契约（`BmpImage`、`EmbedOptions`、`ExtractResult`、`NoiseConfig`、`CropMargins`、`ExperimentMetrics`），解锁三线并行开发
+- [x] 1.2 [成员A] 会同成员 B、C 在 `src/types.ts` 冻结共享数据结构与函数接口契约（`BmpImage`、`EmbedOptions`、`ExtractResult`、`NoiseConfig`、`CropMargins`、`ExperimentMetrics`），解锁三线并行开发
 
 ## 2. 阶段 M1（并行线一 — 成员 A）：纯二进制 BMP 编解码引擎与顺序 LSB 核心
 
-- [ ] 2.1 [成员A] 在 `src/core/bmp-codec.ts` 实现 `BITMAPFILEHEADER`、`BITMAPINFOHEADER`、`RGBQUAD` 小端序解析，自动识别 8 位 256 级灰度与 24 位真彩 BMP，校验魔数、未压缩标志、尺寸约束与 8 位灰度调色板单调性
-- [ ] 2.2 [成员A] 在 `src/core/bmp-codec.ts` 实现通用 4 字节行对齐步长下的有效载体字节读写映射（跳过行末填充字节）、正/负 `biHeight` 方向还原至 `Uint8ClampedArray` RGBA 帧缓冲区、Bit 0~7 位平面提取及无损 `.bmp` 序列化写出
-- [ ] 2.3 [成员A] 在 `src/fixtures/bmp-generator.ts` 实现纯字节标准测试 BMP 生成器（课程第 27 页 `4x2.bmp`、`4x4.bmp` 灰度图及 `256x256` 灰度/24 位真彩图），并完成 `tests/bmp-codec.test.ts` 单元测试
-- [ ] 2.4 [成员A] 在 `src/core/lsb-sequential.ts` 实现最大可嵌入字节数计算（默认 32 位大端序长度头模式与微型图无长度头教学模式）、UTF-8 编码长度超限拦截、顺序 LSB 嵌入及受损长度头容错提取
-- [ ] 2.5 [成员A] 编写 `tests/lsb-sequential.test.ts` 单元测试，完整验证 `4x2.bmp` 嵌入 `"?"`、`4x4.bmp` 嵌入 `"?S"`、`"AbCd"` 超限拦截以及常规灰度/真彩图中英文回环与容错提取
+- [x] 2.1 [成员A] 在 `src/core/bmp-codec.ts` 实现 `BITMAPFILEHEADER`、`BITMAPINFOHEADER`、`RGBQUAD` 小端序解析，自动识别 8 位 256 级灰度与 24 位真彩 BMP，校验魔数、未压缩标志、尺寸约束与 8 位灰度调色板单调性
+- [x] 2.2 [成员A] 在 `src/core/bmp-codec.ts` 实现通用 4 字节行对齐步长下的有效载体字节读写映射（跳过行末填充字节）、正/负 `biHeight` 方向还原至 `Uint8ClampedArray` RGBA 帧缓冲区、Bit 0~7 位平面提取及无损 `.bmp` 序列化写出
+- [x] 2.3 [成员A] 在 `src/fixtures/bmp-generator.ts` 实现纯字节标准测试 BMP 生成器（课程第 27 页 `4x2.bmp`、`4x4.bmp` 灰度图及 `256x256` 灰度/24 位真彩图），并完成 `tests/bmp-codec.test.ts` 单元测试
+- [x] 2.4 [成员A] 在 `src/core/lsb-sequential.ts` 实现最大可嵌入字节数计算（默认 32 位大端序长度头模式与微型图无长度头教学模式）、UTF-8 编码长度超限拦截、顺序 LSB 嵌入及受损长度头容错提取
+- [x] 2.5 [成员A] 编写 `tests/lsb-sequential.test.ts` 单元测试，完整验证 `4x2.bmp` 嵌入 `"?"`、`4x4.bmp` 嵌入 `"?S"`、`"AbCd"` 超限拦截以及常规灰度/真彩图中英文回环与容错提取
 
 ## 3. 阶段 M1（并行线二 — 成员 B）：带密钥随机间隔 LSB 与三大鲁棒性实验算法
 
@@ -48,4 +48,4 @@
 
 - [ ] 5.1 [成员C] 牵头合并三线分支并搭建 `docs/experiment-report-template.md` 与 `README.md` 框架，完成系统总体流程设计章节与界面完整交互联调
 - [ ] 5.2 [成员B] 完成外部 Windows“画图”24 位 BMP → JPEG → 24 位 BMP 实测数据采集，并在实验报告中撰写随机噪声、JPEG 有损压缩、剪裁攻击与带密钥随机间隔 LSB 四部分原理、操作步骤与结果分析
-- [ ] 5.3 [成员A] 在实验报告中撰写 BMP 二进制数据结构设计、格式自动识别、最大可嵌入字节数与 32 位长度头设计及基础实验结果分析，并执行全仓零图片处理库合规审计与 `typecheck` / `test` / `build` 终验
+- [x] 5.3 [成员A] 在实验报告中撰写 BMP 二进制数据结构设计、格式自动识别、最大可嵌入字节数与 32 位长度头设计及基础实验结果分析，并执行全仓零图片处理库合规审计与 `typecheck` / `test` / `build` 终验
