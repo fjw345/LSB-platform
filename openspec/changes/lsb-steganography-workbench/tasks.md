@@ -18,7 +18,7 @@
 
 ## 1. 阶段 M0：工程脚手架与共享接口契约冻结（先行解锁并行）
 
-- [ ] 1.1 [成员C] 初始化 Vite + TypeScript + Vitest 工程配置（`package.json`、`tsconfig.json`、`vite.config.ts`）与目录骨架，确保运行时零第三方依赖且严禁引入任何图片处理库
+- [x] 1.1 [成员C] 初始化 Vite + TypeScript + Vitest 工程配置（`package.json`、`tsconfig.json`、`vite.config.ts`）与目录骨架，确保运行时零第三方依赖且严禁引入任何图片处理库
 - [ ] 1.2 [成员A] 会同成员 B、C 在 `src/types.ts` 冻结共享数据结构与函数接口契约（`BmpImage`、`EmbedOptions`、`ExtractResult`、`NoiseConfig`、`CropMargins`、`ExperimentMetrics`），解锁三线并行开发
 
 ## 2. 阶段 M1（并行线一 — 成员 A）：纯二进制 BMP 编解码引擎与顺序 LSB 核心
