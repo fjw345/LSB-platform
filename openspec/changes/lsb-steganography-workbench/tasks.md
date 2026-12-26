@@ -19,14 +19,14 @@
 ## 1. 阶段 M0：工程脚手架与共享接口契约冻结（先行解锁并行）
 
 - [x] 1.1 [成员C] 初始化 Vite + TypeScript + Vitest 工程配置（`package.json`、`tsconfig.json`、`vite.config.ts`）与目录骨架，确保运行时零第三方依赖且严禁引入任何图片处理库
-- [ ] 1.2 [成员A] 会同成员 B、C 在 `src/types.ts` 冻结共享数据结构与函数接口契约（`BmpImage`、`EmbedOptions`、`ExtractResult`、`NoiseConfig`、`CropMargins`、`ExperimentMetrics`），解锁三线并行开发
+- [x] 1.2 [成员A] 会同成员 B、C 在 `src/types.ts` 冻结共享数据结构与函数接口契约（`BmpImage`、`EmbedOptions`、`ExtractResult`、`NoiseConfig`、`CropMargins`、`ExperimentMetrics`），解锁三线并行开发
 
 ## 2. 阶段 M1（并行线一 — 成员 A）：纯二进制 BMP 编解码引擎与顺序 LSB 核心
 
 - [ ] 2.1 [成员A] 在 `src/core/bmp-codec.ts` 实现 `BITMAPFILEHEADER`、`BITMAPINFOHEADER`、`RGBQUAD` 小端序解析，自动识别 8 位 256 级灰度与 24 位真彩 BMP，校验魔数、未压缩标志与 8 位灰度调色板单调性，并兼容 `pic/` 实测边界（超 `512×512` 仅非阻塞警告、容忍 `byteLength >= bfSize` 尾部冗余字节）
-- [ ] 2.2 [成员A] 在 `src/core/bmp-codec.ts` 实现通用 4 字节行对齐步长下的有效载体字节读写映射（跳过行末填充字节）、正/负 `biHeight` 方向还原至 `Uint8ClampedArray` RGBA 帧缓冲区、Bit 0~7 位平面提取及无损 `.bmp` 序列化写出
+- [x] 2.2 [成员A] 在 `src/core/bmp-codec.ts` 实现通用 4 字节行对齐步长下的有效载体字节读写映射（跳过行末填充字节）、正/负 `biHeight` 方向还原至 `Uint8ClampedArray` RGBA 帧缓冲区、Bit 0~7 位平面提取及无损 `.bmp` 序列化写出
 - [ ] 2.3 [成员A] 在 `src/fixtures/bmp-generator.ts` 实现纯字节标准测试 BMP 生成器（课程第 27 页 `4x2.bmp`、`4x4.bmp` 灰度图及 `256x256` 灰度/24 位真彩图），并在 `tests/bmp-codec.test.ts` 中以只读方式批量验证 `pic/可供选用的图片/` 全部 34 张 `.bmp`/`.BMP` 文件（跳过 `Thumbs.db`）
-- [ ] 2.4 [成员A] 在 `src/core/lsb-sequential.ts` 实现最大可嵌入字节数计算（默认 32 位大端序长度头模式与微型图无长度头教学模式）、UTF-8 编码长度超限拦截、顺序 LSB 嵌入及受损长度头容错提取
+- [x] 2.4 [成员A] 在 `src/core/lsb-sequential.ts` 实现最大可嵌入字节数计算（默认 32 位大端序长度头模式与微型图无长度头教学模式）、UTF-8 编码长度超限拦截、顺序 LSB 嵌入及受损长度头容错提取
 - [ ] 2.5 [成员A] 编写 `tests/lsb-sequential.test.ts` 单元测试，直接读取 `pic/可供选用的图片/256灰度/` 中 `4X2.BMP`、`4X4.bmp`（及合成样本）完整验证嵌入 `"?"`、`"?S"`、`"AbCd"` 超限拦截，以及常规灰度/真彩图中英文回环与容错提取
 
 ## 3. 阶段 M1（并行线二 — 成员 B）：带密钥随机间隔 LSB 与三大鲁棒性实验算法
