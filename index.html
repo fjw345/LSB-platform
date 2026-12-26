@@ -1,12 +1,109 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>LSB 信息隐藏工作台</title>
-  </head>
-  <body>
-    <main><h1>LSB 信息隐藏工作台</h1></main>
-    <script type="module" src="/src/ui/main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSB Lab · 信息隐藏工作台</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#064c43" d="m2 27 18-10 18 10-18 10Z"/>
+          <path fill="#09a884" stroke="white" stroke-width="2" d="M1 20 20 9l19 11-19 11Z"/>
+          <path fill="#43d4a7" stroke="white" stroke-width="2" d="M1 13 20 2l19 11-19 11Z"/>
+          <path fill="#064c43" d="m14 13 6-3.5 6 3.5-6 3.5Z"/>
+        </svg>
+        LSB Lab
+      </div>
+      <nav aria-label="实验视图">
+        <button id="home" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>实验工作台</button>
+        <button id="observe" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg>位平面观察器</button>
+      </nav>
+      <div class="utilities"><span class="local">本地处理</span><button id="guide"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4.6 2.5Q12 12.5 12 14M12 17h.01"/></svg>操作指南</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="workspace" aria-labelledby="heading">
+      <div class="headline">
+        <h1 id="heading">信息隐藏工作台</h1>
+        <button class="quiet" id="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6 M3 10a9 9 0 1 1 .7 6"/></svg>恢复示例</button>
+      </div>
+      <div class="toolbar surface">
+        <input type="file" id="file" accept=".bmp,.BMP" hidden>
+        <button id="open"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17V6a2 2 0 0 1 2-2h5l3 3h7a2 2 0 0 1 2 2v2 M2 18l3-7h18l-3 9H4a2 2 0 0 1-2-2"/></svg>读取图片</button>
+        <label class="pick"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M16 8h.1"/></svg>内置样本<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          <select id="samples" aria-label="选择内置样本"><option value="" disabled selected>内置样本</option></select>
+        </label>
+        <span class="divider"></span>
+        <button class="primary" id="embed"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M9 8h6 M9 12h2 M14 13v5 M12 16l2 2 2-2"/></svg>嵌入信息</button>
+        <button id="extract"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 3H5v18h14v-8 M12 12l9-9 M14 3h7v7 M9 16h6"/></svg>提取信息</button>
+        <button id="save" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M3 14v6h18v-6"/></svg>存储图片</button>
+        <label class="mode"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></svg>嵌入模式
+          <span class="select"><select id="mode">
+            <option value="standard">顺序 LSB</option>
+            <option value="no-header">无头教学模式</option>
+            <option disabled>密钥随机间隔（待接入）</option>
+          </select><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </label>
+      </div>
+      <div class="grid">
+        <section class="surface panel" id="source">
+          <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M16 8h.1"/></svg>原始图片</h2><button class="square" id="zoomIn" aria-label="放大原始图片"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></svg></button></div>
+          <div class="stage"><canvas id="original" aria-label="原始图片预览"></canvas></div>
+          <div class="filename"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8z M14 3v5h5 M9 12h6 M9 16h4"/></svg><span id="sourceName"></span></div>
+          <dl>
+            <div><dt>图片尺寸</dt><dd id="size">—</dd></div>
+            <div><dt>图像类型</dt><dd id="format">—</dd></div>
+            <div><dt>存储方向</dt><dd id="order">—</dd></div>
+          </dl>
+        </section>
+        <section class="surface panel message">
+          <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7V4h16v3 M12 4v16 M8 20h8"/></svg>信息编辑</h2><span class="tag">UTF-8</span></div>
+          <div class="capacity">
+            <div class="row"><span>最大可嵌入长度</span><strong><span id="capacity">0</span> <small>字节</small></strong></div>
+            <progress id="usage" max="1" value="0" aria-label="已用容量"></progress>
+          </div>
+          <div class="row"><label for="input">待嵌入信息</label><span id="count"></span></div>
+          <textarea id="input" placeholder="输入需要隐藏的内容…" aria-describedby="hint count" spellcheck="false"></textarea>
+          <small id="hint" aria-live="polite"></small>
+          <div class="row"><label for="result">提取结果</label><button id="copy" class="square" aria-label="复制提取结果" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9z M15 6V3H3v12h3"/></svg></button></div>
+          <textarea id="result" readonly placeholder="点击「提取信息」查看内容" spellcheck="false"></textarea>
+        </section>
+        <section class="surface panel">
+          <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg>嵌入后的图片</h2><button class="square" id="zoomOut" aria-label="放大嵌入后的图片" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></svg></button></div>
+          <div class="stage"><canvas id="carrier" aria-label="嵌入结果预览" hidden></canvas><span id="empty">嵌入信息后在此预览</span></div>
+          <div class="filename"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8z M14 3v5h5 M9 12h6 M9 16h4"/></svg><span id="targetName">尚未生成图片</span></div>
+          <dl>
+            <div><dt>载荷长度</dt><dd id="length">—</dd></div>
+            <div><dt>载荷比特数</dt><dd id="bits">—</dd></div>
+            <div><dt>占用载体字节</dt><dd id="used">—</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+    <section id="planes" hidden></section>
+    <section class="surface history" aria-label="操作记录">
+      <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>操作记录</h2><button id="clear" class="quiet"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>清空</button></div>
+      <ol id="events" aria-live="polite" aria-relevant="additions"></ol>
+    </section>
+  </main>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="row"><h2 id="helpTitle">操作指南</h2><button class="square" aria-label="关闭"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <ol>
+      <li>读取未压缩的 8 位灰度或 24 位真彩 BMP，也可以拖入文件或选内置样本。所有图片都在本机处理。</li>
+      <li>顺序模式预留 4 字节存储长度。输入文本后点击「嵌入信息」，再点击「存储图片」下载副本。修改文本后需重新嵌入。</li>
+      <li>提取时优先读取右侧图片。要验证保存结果，重新打开下载的 BMP，选择相同模式，再点击「提取信息」。</li>
+      <li>4 × 2、4 × 4 样本会切到无头教学模式，分别试试 ? 和 ?S。无头文件没有长度记录，重新读取时按满容量提取。</li>
+      <li>在位平面观察器中对比嵌入前后的最低位，或观察去除低位对图像的影响。信息隐藏不提供加密保护。</li>
+    </ol>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="viewTitle">
+    <div class="row"><h2 id="viewTitle">放大预览</h2><button class="square" aria-label="关闭预览"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="stage"><canvas id="large" aria-label="图片放大预览"></canvas></div>
+  </dialog>
+  <script type="module" src="/src/ui/main.ts"></script>
+</body>
 </html>
