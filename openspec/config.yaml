@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  项目名称：信息安全课程实验 —— LSB 信息隐藏工作台（2026）
+  技术栈：TypeScript + Vite + 原生 HTML5/CSS3 + Canvas 2D（仅使用 ctx.createImageData / ctx.putImageData 渲染原始 RGBA 像素缓冲区）+ Vitest（二进制确定性单元测试）
+  核心硬性约束：严禁使用任何现有的图片处理函数库或工具包（禁止任何第三方 BMP/图像编解码包，亦禁止借助浏览器 <img> / createImageBitmap / canvas.drawImage 解码 BMP 或 canvas.toBlob('image/bmp') 编码 BMP；所有 BMP 头解析、调色板映射、位平面提取、LSB 嵌入与提取、随机噪声注入、图像剪裁与 BMP 文件写出均必须直接基于 ArrayBuffer / DataView / Uint8Array 按字节实现）。
+  图像规格范围：自动识别并同时支持未压缩（biCompression = 0）的 8 位 256 级灰度 BMP（biBitCount = 8，含调色板 RGBQUAD）与 24 位真彩色 BMP（biBitCount = 24，BGR 三通道）；常规实验图尺寸 <= 512x512 且宽度为 4 的倍数（底层行步长仍按通用公式 Math.floor((width * bitCount + 31) / 32) * 4 计算，以兼容剪裁实验产生的任意宽度 BMP）。
+  交付目标：完整覆盖课程 PDF 基础要求（参考第 21 页界面与第 27 页 4x2.bmp / 4x4.bmp 验证步骤）、4 项必做进阶实验（随机噪声、JPEG 有损压缩对比分析、剪裁攻击模拟与验证、带密钥的随机间隔 LSB 算法）以及第 26 页实验报告所需的数据结构、流程与量化指标导出。
+
+rules:
+  proposal:
+    - 保持清晰聚焦，明确列出所有新增或变更的 capability 标识（kebab-case）。
+    - 强调课程“零图片处理库”硬性约束与全部必做实验覆盖范围。
+  specs:
+    - 使用中文编写需求与场景，每条 ### Requirement: 标题后的第一行正文必须包含带空格分隔的大写 SHALL 或 MUST 以通过 OpenSpec 严格校验。
+    - 所有行为均需严守“零图片处理库”约束，并至少包含一个使用四个井号 #### Scenario: 的可测试场景（WHEN / THEN）。
+  design:
+    - 明确二进制数据结构、字节偏移、嵌入长度头协议、两阶段带密钥随机间隔算法及受损载体容错提取机制。
+    - 针对关键架构取舍记录理由与备选方案。
+  tasks:
+    - 按依赖顺序分阶段使用 - [ ] X.Y 复选框拆解为可独立验证的实现与测试任务。
+    - 明确标注测试与构建验证项。
