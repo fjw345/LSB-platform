@@ -70,6 +70,7 @@
           <textarea id="input" placeholder="输入需要隐藏的内容…" aria-describedby="hint count" spellcheck="false"></textarea>
           <small id="hint" aria-live="polite"></small>
           <div class="row"><label for="result">提取结果</label><button id="copy" class="square" aria-label="复制提取结果" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9z M15 6V3H3v12h3"/></svg></button></div>
+          <label id="reference" hidden>已知长度（字节）<input id="expected" type="number" min="1" placeholder="默认按容量" inputmode="numeric"></label>
           <textarea id="result" readonly placeholder="点击「提取信息」查看内容" spellcheck="false"></textarea>
         </section>
         <section class="surface panel">
@@ -84,19 +85,54 @@
         </section>
       </div>
     </section>
-    <section id="planes" hidden></section>
+    <section id="planes" aria-labelledby="planeTitle" hidden>
+      <div class="headline">
+        <h1 id="planeTitle">位平面观察器</h1>
+        <button class="quiet" id="back"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>返回工作台</button>
+      </div>
+      <div class="toolbar surface">
+        <div class="toggle" role="group" aria-label="观察方式">
+          <button id="single" aria-pressed="true">单个位平面</button>
+          <button id="rebuild" aria-pressed="false">去低位重建</button>
+        </div>
+        <div class="steps" id="steps" role="group" aria-label="选择位平面"></div>
+        <label class="mode">通道
+          <span class="select"><select id="channel"></select><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </label>
+      </div>
+      <div class="plane-info">
+        <span id="description"></span>
+        <button id="focus" disabled>放大首处差异</button>
+      </div>
+      <div class="grid planes">
+        <section class="surface panel">
+          <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M16 8h.1"/></svg>原始图片</h2><span class="tag" id="beforeLabel"></span></div>
+          <div class="stage"><canvas id="before" aria-label="原始图片的位平面或重建图"></canvas></div>
+        </section>
+        <section class="surface panel">
+          <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg>嵌入后的图片</h2><span class="tag" id="afterLabel"></span></div>
+          <div class="stage"><canvas id="after" aria-label="嵌入后的位平面或重建图"></canvas><span id="afterEmpty">请先在工作台嵌入信息</span></div>
+        </section>
+        <section class="surface panel">
+          <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>差异高亮</h2><span id="changed"></span></div>
+          <div class="stage"><canvas id="diff" aria-label="两幅预览中不同的像素以橙色标出"></canvas><span id="diffEmpty">暂无对比图片</span></div>
+        </section>
+      </div>
+      <p class="explain" id="legend" aria-live="polite"></p>
+    </section>
     <section class="surface history" aria-label="操作记录">
       <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>操作记录</h2><button id="clear" class="quiet"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>清空</button></div>
       <ol id="events" aria-live="polite" aria-relevant="additions"></ol>
     </section>
   </main>
+  <div id="notice" role="status" hidden></div>
   <dialog id="help" aria-labelledby="helpTitle">
     <div class="row"><h2 id="helpTitle">操作指南</h2><button class="square" aria-label="关闭"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
     <ol>
       <li>读取未压缩的 8 位灰度或 24 位真彩 BMP，也可以拖入文件或选内置样本。所有图片都在本机处理。</li>
       <li>顺序模式预留 4 字节存储长度。输入文本后点击「嵌入信息」，再点击「存储图片」下载副本。修改文本后需重新嵌入。</li>
       <li>提取时优先读取右侧图片。要验证保存结果，重新打开下载的 BMP，选择相同模式，再点击「提取信息」。</li>
-      <li>4 × 2、4 × 4 样本会切到无头教学模式，分别试试 ? 和 ?S。无头文件没有长度记录，重新读取时按满容量提取。</li>
+      <li>4 × 2、4 × 4 样本会切到无头教学模式，分别试试 ? 和 ?S。无头文件没有长度记录，重新读取时可填入原文字节数，否则按满容量提取。</li>
       <li>在位平面观察器中对比嵌入前后的最低位，或观察去除低位对图像的影响。信息隐藏不提供加密保护。</li>
     </ol>
   </dialog>

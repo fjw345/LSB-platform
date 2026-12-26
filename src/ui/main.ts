@@ -6,11 +6,13 @@ import type { BmpImage, EmbedResult, LsbHeaderMode } from '../types';
 import { button, canvas, el, log, number, select, text } from './dom';
 import { download, paint, readImage } from './image';
 import { landscape } from './demo';
+import { initPlanes } from './views/bitplane-view';
 
 const input = el<HTMLTextAreaElement>('input');
 const result = el<HTMLTextAreaElement>('result');
 const file = el<HTMLInputElement>('file');
 const samples = select('samples');
+const expected = el<HTMLInputElement>('expected');
 const mode = () => select('mode').value as LsbHeaderMode;
 let original: BmpImage;
 let embedded: EmbedResult | undefined;
@@ -19,6 +21,8 @@ let loadId = 0;
 
 function updateCapacity() {
   const max = calculateMaxEmbedBytes(original, mode());
+  el('reference').hidden = mode() !== 'no-header';
+  expected.max = String(max);
   const used = encodeUtf8(input.value).length;
   const usage = el<HTMLProgressElement>('usage');
   usage.max = Math.max(max, 1);
@@ -29,7 +33,7 @@ function updateCapacity() {
   button('embed').disabled = used === 0 || used > max;
   text('hint', max === 0 ? '容量不足，请切换到无头教学模式或更换图片'
     : used > max ? `超出容量 ${number(used - max)} 字节`
-    : !used ? '请输入至少 1 字节的信息' : '');
+    : !used && !result.value ? '输入至少 1 字节即可嵌入，也可直接提取' : '');
 }
 
 function clearResult() {
@@ -39,8 +43,11 @@ function clearResult() {
 
 function showOutput(output?: EmbedResult) {
   embedded = output;
+  expected.value = output && mode() === 'no-header' ? String(output.payloadByteLength) : '';
   clearResult();
-  button('save').disabled = button('zoomOut').disabled = canvas('carrier').hidden = !output;
+  button('save').disabled = !output;
+  button('zoomOut').disabled = !output;
+  canvas('carrier').hidden = !output;
   el('empty').hidden = !!output;
   if (output) paint(canvas('carrier'), output.image, toRgbaFrame(output.image));
   text('targetName', output ? filename : '尚未生成图片');
@@ -78,9 +85,10 @@ function embed() {
 }
 
 function extract() {
+  if (mode() === 'no-header' && !expected.reportValidity()) return;
   const data = extractSequential(embedded?.image ?? original, {
     mode: mode(),
-    expectedByteLength: mode() === 'no-header' ? embedded?.payloadByteLength : undefined,
+    expectedByteLength: mode() === 'no-header' && expected.value ? expected.valueAsNumber : undefined,
   });
   result.value = data.ok ? data.text : '';
   button('copy').disabled = !result.value;
@@ -88,6 +96,7 @@ function extract() {
       !data.ok || data.textDecodingFailed);
   if (!data.ok) text('hint', '未能提取有效信息，请检查图片与嵌入模式');
   else updateCapacity();
+  if (window.innerWidth <= 960) result.scrollIntoView({ block: 'center' });
 }
 
 async function openFile(selected?: File) {
@@ -124,9 +133,12 @@ button('open').onclick = () => file.click();
 file.onchange = () => { void openFile(file.files?.[0]); file.value = ''; };
 document.ondragover = event => event.preventDefault();
 document.ondrop = event => {
+  if (!event.dataTransfer?.files.length) return;
   event.preventDefault();
+  if (!el('planes').hidden) button('home').click();
   void openFile(event.dataTransfer?.files[0]);
 };
+expected.oninput = clearResult;
 input.oninput = () => {
   if (embedded) showOutput();
   updateCapacity();
@@ -158,6 +170,11 @@ button('guide').onclick = () => el<HTMLDialogElement>('help').showModal();
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('button')!.onclick = () => dialog.close();
 });
-button('clear').onclick = () => el('events').replaceChildren();
+button('clear').onclick = () => {
+  el('events').replaceChildren();
+  el('notice').hidden = true;
+};
 button('reset').onclick = demo;
 demo();
+el('notice').hidden = true;
+initPlanes(() => ({ original, carrier: embedded?.image }));

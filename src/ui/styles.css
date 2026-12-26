@@ -134,3 +134,39 @@ dialog li { margin-top: 10px; }
   .history { padding-inline: 13px; }
   #events li { gap: 6px; }
 }
+#reference { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-weight: 400; font-size: 12px; }
+#expected { width: 112px; border: 1px solid var(--border); padding: 5px; border-radius: 5px; }
+#notice { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 8px; background: #21383c; color: white; width: max-content; max-width: 90%; overflow-wrap: anywhere; z-index: 3; }
+.toggle, .steps, .plane-info { display: flex; align-items: center; gap: 6px; }
+.toggle { background: #edf3f3; border-radius: 8px; padding: 4px; margin-right: 18px; }
+.toggle button { border: 0; background: transparent; height: 33px; color: var(--muted); }
+.toggle button[aria-pressed="true"] { background: white; color: var(--green); box-shadow: 0 1px 4px #003e2c19; font-weight: 600; }
+.steps button { width: 36px; height: 36px; font: 600 15px Consolas, monospace; padding: 0; }
+.steps button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+.planes { grid-template-columns: repeat(3, minmax(0,1fr)); }
+#planes canvas { image-rendering: pixelated; }
+#planes .stage { padding: 6px; border: 1px solid var(--border); }
+.plane-info { margin: 18px 0; justify-content: space-between; }
+#focus { font-size: 13px; height: 34px; }
+#changed { color: #ad470a; font-size: 13px; }
+.explain, #description { color: #52666e; line-height: 1.7; }
+.explain { font-size: 13px; margin: 12px 2px 0; }
+@media (max-width: 960px) {
+  .steps { order: 3; flex: 1 0 100%; justify-content: center; }
+  .planes .panel { padding-inline: 10px; }
+  .planes h2 { font-size: 14px; }
+  .planes h2 .icon { display: none; }
+}
+@media (max-width: 680px) {
+  .planes { grid-template-columns: minmax(0,1fr); }
+  .toggle, .steps { grid-column: 1/-1; justify-content: center; margin: 0; gap: 3px; }
+  .steps button { flex: 1; width: auto; }
+  .plane-info { font-size: 12px; flex-wrap: wrap; }
+  .toggle button { flex: 1; padding: 0; }
+  #workspace .toolbar { position: sticky; top: 0; z-index: 2; }
+  #workspace .toolbar button, .pick, #mode { height: 34px; }
+  textarea { scroll-margin-top: 196px; }
+}
+@media (max-height: 600px) {
+  #workspace .toolbar { position: static; }
+}

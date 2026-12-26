@@ -42,7 +42,7 @@
 
 - [x] 4.1 [成员C] 在 `index.html` 与 `src/ui/styles.css` 搭建对齐课程第 21 页参考布局的界面骨架与样式（顶部读取/嵌入/存储/提取菜单栏与模式切换、左右双 Canvas 预览区、中上最大长度区、中下输入与提取文本区）
 - [x] 4.2 [成员C] 在 `src/ui/main.ts` 实现基于 Canvas `ctx.putImageData` 的原始 RGBA 帧渲染（支持 `4x2`/`4x4` 微型图 `pixelated` 无模糊放大）、实时 UTF-8 字节计数校验、内置标准测试 BMP 一键加载及载体 `.bmp` 下载闭环
-- [ ] 4.3 [成员C] 在 `src/ui/views/bitplane-view.ts` 实现 Bit 0~7 位平面观察器、逐级去除低位平面重建预览（复现课件第 12~15 页）及嵌入前后 LSB 修改位置差异高亮视图
+- [x] 4.3 [成员C] 在 `src/ui/views/bitplane-view.ts` 实现 Bit 0~7 位平面观察器、逐级去除低位平面重建预览（复现课件第 12~15 页）及嵌入前后 LSB 修改位置差异高亮视图
 - [ ] 4.4 [成员C] 在 `src/ui/views/experiments-view.ts` 实现四大进阶实验交互面板（随机噪声参数与对比、Windows“画图”JPEG 回环导入对比、上下左右像素剪裁预览与验证、带密钥随机间隔参数配置）
 - [ ] 4.5 [成员C] 在 `src/ui/report-export.ts` 实现实验参数与量化指标（MSE/PSNR/BER/提取对比）一键导出为 Markdown 实验记录功能
 

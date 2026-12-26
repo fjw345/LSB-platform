@@ -11,7 +11,7 @@ export function readImage(data: ArrayBuffer | Uint8Array) {
   return { image, notes, mode };
 }
 
-export function paint(canvas: HTMLCanvasElement, image: BmpImage, pixels: Uint8ClampedArray) {
+export function paint(canvas: HTMLCanvasElement, image: Pick<BmpImage, 'width' | 'height'>, pixels: Uint8ClampedArray) {
   canvas.width = image.width;
   canvas.height = image.height;
   canvas.classList.toggle('pixel', Math.max(image.width, image.height) <= 64);

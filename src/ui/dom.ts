@@ -8,6 +8,8 @@ export const select = (id: string) => el<HTMLSelectElement>(id);
 export const text = (id: string, value: string) => { el(id).textContent = value; };
 export const number = (n: number) => n.toLocaleString('zh-CN');
 
+let noticeTimer: number;
+
 export function log(message: string, warning = false) {
   const events = el('events');
   const entry = document.createElement('li');
@@ -20,4 +22,12 @@ export function log(message: string, warning = false) {
   events.prepend(entry);
   events.scrollTop = 0;
   if (events.childElementCount > 50) events.lastElementChild?.remove();
+  const notice = el('notice');
+  clearTimeout(noticeTimer);
+  notice.hidden = true;
+  if (warning || events.getBoundingClientRect().top > window.innerHeight - 36) {
+    text('notice', message);
+    notice.hidden = false;
+    noticeTimer = window.setTimeout(() => { notice.hidden = true; }, 3200);
+  }
 }
