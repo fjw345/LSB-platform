@@ -1,4 +1,6 @@
 > 本任务清单按 **3 人小组（成员 A / 成员 B / 成员 C）** 均衡拆分（每人 7 项，共 21 项任务），模块目录严格隔离以避免 Git 合并冲突，并确保每位成员在助教检查时均有清晰可讲解的核心实现与实验报告章节。
+>
+> **官方校验图片提醒（只读）**：课程提供的校验图片位于 `pic/可供选用的图片/`（`256灰度/` 19 张含 `4X2.BMP`、`4X4.bmp`；`24位真彩图/` 15 张含 `LENA_COLOR.BMP`、`test14.bmp` 等）。测试与实验必须**只读读取**，严禁修改原文件，扫描时请忽略大小写匹配 `.bmp`/`.BMP` 并跳过 `Thumbs.db`；特别注意 `24位真彩图/test14.bmp` 为 `600×400`（超 512 须仅给警告而非硬拒绝），`256灰度/test6.bmp` 与 `test7.bmp` 末尾各有 2 字节冗余数据（校验须用 `byteLength >= bfOffBits + rowStride * Math.abs(biHeight)`）。
 
 ### 团队角色与独占目录总览
 
@@ -21,11 +23,11 @@
 
 ## 2. 阶段 M1（并行线一 — 成员 A）：纯二进制 BMP 编解码引擎与顺序 LSB 核心
 
-- [ ] 2.1 [成员A] 在 `src/core/bmp-codec.ts` 实现 `BITMAPFILEHEADER`、`BITMAPINFOHEADER`、`RGBQUAD` 小端序解析，自动识别 8 位 256 级灰度与 24 位真彩 BMP，校验魔数、未压缩标志、尺寸约束与 8 位灰度调色板单调性
+- [ ] 2.1 [成员A] 在 `src/core/bmp-codec.ts` 实现 `BITMAPFILEHEADER`、`BITMAPINFOHEADER`、`RGBQUAD` 小端序解析，自动识别 8 位 256 级灰度与 24 位真彩 BMP，校验魔数、未压缩标志与 8 位灰度调色板单调性，并兼容 `pic/` 实测边界（超 `512×512` 仅非阻塞警告、容忍 `byteLength >= bfSize` 尾部冗余字节）
 - [ ] 2.2 [成员A] 在 `src/core/bmp-codec.ts` 实现通用 4 字节行对齐步长下的有效载体字节读写映射（跳过行末填充字节）、正/负 `biHeight` 方向还原至 `Uint8ClampedArray` RGBA 帧缓冲区、Bit 0~7 位平面提取及无损 `.bmp` 序列化写出
-- [ ] 2.3 [成员A] 在 `src/fixtures/bmp-generator.ts` 实现纯字节标准测试 BMP 生成器（课程第 27 页 `4x2.bmp`、`4x4.bmp` 灰度图及 `256x256` 灰度/24 位真彩图），并完成 `tests/bmp-codec.test.ts` 单元测试
+- [ ] 2.3 [成员A] 在 `src/fixtures/bmp-generator.ts` 实现纯字节标准测试 BMP 生成器（课程第 27 页 `4x2.bmp`、`4x4.bmp` 灰度图及 `256x256` 灰度/24 位真彩图），并在 `tests/bmp-codec.test.ts` 中以只读方式批量验证 `pic/可供选用的图片/` 全部 34 张 `.bmp`/`.BMP` 文件（跳过 `Thumbs.db`）
 - [ ] 2.4 [成员A] 在 `src/core/lsb-sequential.ts` 实现最大可嵌入字节数计算（默认 32 位大端序长度头模式与微型图无长度头教学模式）、UTF-8 编码长度超限拦截、顺序 LSB 嵌入及受损长度头容错提取
-- [ ] 2.5 [成员A] 编写 `tests/lsb-sequential.test.ts` 单元测试，完整验证 `4x2.bmp` 嵌入 `"?"`、`4x4.bmp` 嵌入 `"?S"`、`"AbCd"` 超限拦截以及常规灰度/真彩图中英文回环与容错提取
+- [ ] 2.5 [成员A] 编写 `tests/lsb-sequential.test.ts` 单元测试，直接读取 `pic/可供选用的图片/256灰度/` 中 `4X2.BMP`、`4X4.bmp`（及合成样本）完整验证嵌入 `"?"`、`"?S"`、`"AbCd"` 超限拦截，以及常规灰度/真彩图中英文回环与容错提取
 
 ## 3. 阶段 M1（并行线二 — 成员 B）：带密钥随机间隔 LSB 与三大鲁棒性实验算法
 
@@ -48,4 +50,4 @@
 
 - [ ] 5.1 [成员C] 牵头合并三线分支并搭建 `docs/experiment-report-template.md` 与 `README.md` 框架，完成系统总体流程设计章节与界面完整交互联调
 - [ ] 5.2 [成员B] 完成外部 Windows“画图”24 位 BMP → JPEG → 24 位 BMP 实测数据采集，并在实验报告中撰写随机噪声、JPEG 有损压缩、剪裁攻击与带密钥随机间隔 LSB 四部分原理、操作步骤与结果分析
-- [ ] 5.3 [成员A] 在实验报告中撰写 BMP 二进制数据结构设计、格式自动识别、最大可嵌入字节数与 32 位长度头设计及基础实验结果分析，并执行全仓零图片处理库合规审计与 `typecheck` / `test` / `build` 终验
+- [ ] 5.3 [成员A] 在实验报告中撰写 BMP 二进制数据结构设计、格式自动识别、最大可嵌入字节数与 32 位长度头设计及基础实验结果分析，并执行全仓零图片处理库合规审计、`pic/` 只读完整性核对与 `typecheck` / `test` / `build` 终验

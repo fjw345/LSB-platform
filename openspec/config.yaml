@@ -6,6 +6,8 @@ context: |
   核心硬性约束：严禁使用任何现有的图片处理函数库或工具包（禁止任何第三方 BMP/图像编解码包，亦禁止借助浏览器 <img> / createImageBitmap / canvas.drawImage 解码 BMP 或 canvas.toBlob('image/bmp') 编码 BMP；所有 BMP 头解析、调色板映射、位平面提取、LSB 嵌入与提取、随机噪声注入、图像剪裁与 BMP 文件写出均必须直接基于 ArrayBuffer / DataView / Uint8Array 按字节实现）。
   图像规格范围：自动识别并同时支持未压缩（biCompression = 0）的 8 位 256 级灰度 BMP（biBitCount = 8，含调色板 RGBQUAD）与 24 位真彩色 BMP（biBitCount = 24，BGR 三通道）；常规实验图尺寸 <= 512x512 且宽度为 4 的倍数（底层行步长仍按通用公式 Math.floor((width * bitCount + 31) / 32) * 4 计算，以兼容剪裁实验产生的任意宽度 BMP）。
   交付目标：完整覆盖课程 PDF 基础要求（参考第 21 页界面与第 27 页 4x2.bmp / 4x4.bmp 验证步骤）、4 项必做进阶实验（随机噪声、JPEG 有损压缩对比分析、剪裁攻击模拟与验证、带密钥的随机间隔 LSB 算法）以及第 26 页实验报告所需的数据结构、流程与量化指标导出。
+  官方校验图片库：仓库已内置只读校验素材 pic/可供选用的图片/（256灰度/ 共 19 张含 4X2.BMP、4X4.bmp；24位真彩图/ 共 15 张含 LENA_COLOR.BMP 及 600x400 的 test14.bmp）；解析器须容忍 >512 尺寸并仅给警告（安全上限 4096）、容忍尾部冗余字节（如 test6.bmp/test7.bmp 的 byteLength = bfSize + 2），并忽略大小写匹配 .bmp/.BMP 且跳过 Thumbs.db。
+  协作智能体约束：根目录 AGENTS.md 定义跨工具统一红线与三人目录独占边界，配合 .agent/（Antigravity）、.dsh/（DeepSeek Harness）、.claude/（Claude Code）、.cursor/（Cursor）、.codex/（Codex）共享 OpenSpec 技能工作流。
 
 rules:
   proposal:
