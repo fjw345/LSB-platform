@@ -7,6 +7,7 @@ import { button, canvas, el, log, number, select, text } from './dom';
 import { download, paint, readImage } from './image';
 import { landscape } from './demo';
 import { initPlanes } from './views/bitplane-view';
+import { initExperiments } from './views/experiments-view';
 
 const input = el<HTMLTextAreaElement>('input');
 const result = el<HTMLTextAreaElement>('result');
@@ -135,7 +136,7 @@ document.ondragover = event => event.preventDefault();
 document.ondrop = event => {
   if (!event.dataTransfer?.files.length) return;
   event.preventDefault();
-  if (!el('planes').hidden) button('home').click();
+  if (el('workspace').hidden) button('home').click();
   void openFile(event.dataTransfer?.files[0]);
 };
 expected.oninput = clearResult;
@@ -177,4 +178,26 @@ button('clear').onclick = () => {
 button('reset').onclick = demo;
 demo();
 el('notice').hidden = true;
-initPlanes(() => ({ original, carrier: embedded?.image }));
+const showPlanes = initPlanes(() => ({ original, carrier: embedded?.image }));
+const showExperiments = initExperiments(() => ({
+  original, embedded, filename, sourceName: el('sourceName').textContent!,
+  message: input.value, mode: mode(),
+}));
+const views = { home: 'workspace', observe: 'planes', advanced: 'experiments' };
+for (const [id, view] of Object.entries(views)) {
+  button(id).onclick = () => {
+    for (const [item, section] of Object.entries(views)) {
+      el(section).hidden = section !== view;
+      button(item).setAttribute('aria-pressed', String(item === id));
+    }
+    if (id === 'observe') showPlanes();
+    if (id === 'advanced') showExperiments();
+  };
+}
+for (const id of ['back', 'labBack', 'prepare']) {
+  button(id).onclick = () => {
+    button('home').click();
+    if (id === 'prepare') input.focus();
+    else button('home').focus();
+  };
+}

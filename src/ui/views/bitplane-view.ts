@@ -112,15 +112,5 @@ export function initPlanes(getImages: () => Pair) {
   button('single').onclick = () => { rebuild = false; configure(); };
   button('rebuild').onclick = () => { rebuild = true; configure(); };
   channel.onchange = () => render();
-  for (const id of ['home', 'observe', 'back']) {
-    button(id).onclick = () => {
-      const active = id === 'observe';
-      el('workspace').hidden = active;
-      el('planes').hidden = !active;
-      button('home').setAttribute('aria-pressed', String(!active));
-      button('observe').setAttribute('aria-pressed', String(active));
-      if (active) configure();
-      if (id === 'back') button('home').focus();
-    };
-  }
+  return configure;
 }

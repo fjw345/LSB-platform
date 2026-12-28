@@ -21,6 +21,7 @@
       <nav aria-label="实验视图">
         <button id="home" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>实验工作台</button>
         <button id="observe" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg>位平面观察器</button>
+        <button id="advanced" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8 M10 3v7l-7 10q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg>进阶实验</button>
       </nav>
       <div class="utilities"><span class="local">本地处理</span><button id="guide"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4.6 2.5Q12 12.5 12 14M12 17h.01"/></svg>操作指南</button></div>
     </div>
@@ -120,6 +121,113 @@
       </div>
       <p class="explain" id="legend" aria-live="polite"></p>
     </section>
+    <section id="experiments" aria-labelledby="labTitle" hidden>
+      <div class="headline">
+        <h1 id="labTitle">进阶实验</h1>
+        <button class="quiet" id="labBack"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回工作台</button>
+      </div>
+      <div class="lab-switch surface" role="group" aria-label="选择进阶实验">
+        <button aria-controls="noise" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2m4-7v12m5-15v18m5-14v10m4-7v4"/></svg>随机噪声</button>
+        <button aria-controls="jpeg" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15-6l3 3M21 3v5h-5M21 13a9 9 0 0 1-15 6l-3-3M3 21v-5h5"/></svg>JPEG 回环</button>
+        <button aria-controls="crop" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14q0 2 2 2h14M2 6h14q2 0 2 2v14"/></svg>图像剪裁</button>
+        <button aria-controls="keyed" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14a6 6 0 1 0-4-4L3 17v4h4v-3h3v-3zM16 8h.1"/></svg>密钥随机间隔</button>
+      </div>
+      <div class="grid lab-grid">
+        <section class="surface panel lab-settings">
+          <div class="row">
+            <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></svg><span id="settingsTitle">噪声参数</span></h2>
+            <button class="quiet" id="labReset">重置参数</button>
+          </div>
+          <div id="noise" class="lab-fields">
+            <div class="coverage">
+              <div class="row"><label for="coverage">噪声覆盖率</label><output for="coverage" id="percent">30%</output></div>
+              <input type="range" id="coverage" min="0" max="100" value="30">
+              <div class="row"><span>0%</span><span>50%</span><span>100%</span></div>
+            </div>
+            <div class="lab-pair">
+              <label>随机种子<input id="seed" type="number" value="2026" required></label>
+              <label>作用范围<select id="scope"><option value="channel">通道字节</option><option value="pixel">像素</option></select></label>
+            </div>
+            <div class="lab-pair">
+              <label>扰动方式<select id="noiseMode"><option value="amplitude">微幅扰动</option><option value="low-bit-flip">低位翻转</option></select></label>
+              <label>最大幅度<select id="amplitude"><option value="1">±1</option><option value="2">±2</option><option value="3">±3</option></select></label>
+            </div>
+            <p class="lab-tip" id="noiseHint"></p>
+          </div>
+          <div id="jpeg" class="lab-fields" hidden>
+            <ol class="jpeg-steps">
+              <li>下载已嵌入信息的 24 位 BMP。</li>
+              <li>用 Windows「画图」打开，另存为 JPEG。</li>
+              <li>重新打开 JPEG，保持原尺寸，另存为 24 位位图。</li>
+            </ol>
+            <button id="downloadCarrier">下载载体 BMP</button>
+            <input type="file" id="roundTrip" accept=".bmp,.BMP" hidden>
+            <button id="importBmp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>导入转存后的 BMP</button>
+            <p id="importInfo" role="status" class="lab-tip"></p>
+          </div>
+          <div id="crop" class="lab-fields" hidden>
+            <div class="lab-pair">
+              <label>上边距 (px)<input type="number" id="cropTop" min="0" value="0" required></label>
+              <label>下边距 (px)<input type="number" id="cropBottom" min="0" value="1" required></label>
+              <label>左边距 (px)<input type="number" id="cropLeft" min="0" value="0" required></label>
+              <label>右边距 (px)<input type="number" id="cropRight" min="0" value="0" required></label>
+            </div>
+            <div class="row crop-size"><span>保留尺寸</span><output id="cropSize" for="cropTop cropBottom cropLeft cropRight"></output></div>
+            <p class="lab-tip" id="cropHint"></p>
+          </div>
+          <div id="keyed" class="lab-fields" hidden>
+            <div>
+              <label for="labKey">实验密钥</label>
+              <div class="key-input"><input id="labKey" type="password" autocomplete="off" spellcheck="false" placeholder="输入非空密钥" required><button id="revealKey">显示</button></div>
+            </div>
+            <label>最大步长 K<input type="number" id="maxStep" min="1" value="8" required></label>
+            <p class="lab-tip">使用原图和工作台中的文本，固定使用 32 位长度头。提取时需使用相同的密钥和步长上限。</p>
+          </div>
+          <p id="labError" role="status"></p>
+          <div class="lab-action">
+            <button class="primary" id="runLab" disabled aria-describedby="labPending"></button>
+            <small id="labPending">当前可配置参数，算法接入后可运行。</small>
+          </div>
+        </section>
+        <section class="surface panel lab-preview">
+          <div class="row">
+            <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M16 8h.1"/></svg><span id="previewTitle"></span></h2>
+            <button id="compareBmp" class="quiet" hidden>查看载体图</button>
+            <span id="labFormat" class="tag"></span>
+          </div>
+          <div class="stage">
+            <div class="lab-frame" id="labFrame">
+              <canvas id="labCanvas" aria-label="实验输入图片"></canvas>
+              <div id="cropBox" hidden></div>
+            </div>
+          </div>
+          <div class="filename"><span id="labName"></span></div>
+          <dl>
+            <div><dt>图片尺寸</dt><dd id="labSize"></dd></div>
+            <div><dt>嵌入模式</dt><dd id="labMode"></dd></div>
+            <div><dt id="bytesTitle">载荷长度</dt><dd id="labBytes"></dd></div>
+          </dl>
+          <button id="prepare" hidden>前往工作台嵌入信息</button>
+        </section>
+        <section class="surface panel lab-results">
+          <div class="row">
+            <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg>实验对比</h2>
+            <span class="tag">待运行</span>
+          </div>
+          <label for="referenceText" id="referenceLabel">原始信息</label>
+          <textarea id="referenceText" readonly placeholder="暂无参考信息"></textarea>
+          <label for="extractedText">实验后提取信息</label>
+          <textarea id="extractedText" readonly placeholder="运行实验后显示提取内容"></textarea>
+          <dl class="lab-metrics">
+            <div><dt>比特误码率 BER</dt><dd>—</dd></div>
+            <div><dt>字节匹配率</dt><dd>—</dd></div>
+            <div><dt>均方误差 MSE</dt><dd>—</dd></div>
+            <div><dt>峰值信噪比 PSNR</dt><dd>—</dd></div>
+            <div><dt id="extraMetric">修改字节数 / 占比</dt><dd>—</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
     <section class="surface history" aria-label="操作记录">
       <div class="row"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>操作记录</h2><button id="clear" class="quiet"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>清空</button></div>
       <ol id="events" aria-live="polite" aria-relevant="additions"></ol>
@@ -134,6 +242,7 @@
       <li>提取时优先读取右侧图片。要验证保存结果，重新打开下载的 BMP，选择相同模式，再点击「提取信息」。</li>
       <li>4 × 2、4 × 4 样本会切到无头教学模式，分别试试 ? 和 ?S。无头文件没有长度记录，重新读取时可填入原文字节数，否则按满容量提取。</li>
       <li>在位平面观察器中对比嵌入前后的最低位，或观察去除低位对图像的影响。信息隐藏不提供加密保护。</li>
+      <li>在「进阶实验」中可配置四项实验、预览剪裁范围和检查 JPEG 转存文件。实验运算与指标对比待接入。</li>
     </ol>
   </dialog>
   <dialog id="viewer" aria-labelledby="viewTitle">
