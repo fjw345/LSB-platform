@@ -31,12 +31,12 @@
 
 ## 3. 阶段 M1（并行线二 — 成员 B）：带密钥随机间隔 LSB 与三大鲁棒性实验算法
 
-- [ ] 3.1 [成员B] 在 `src/core/prng-hash.ts` 实现纯 TypeScript 手写 SHA-256 种子派生与 SplitMix32 确定性伪随机数发生器（不依赖外部密码学包）
-- [ ] 3.2 [成员B] 在 `src/core/lsb-keyed-interval.ts` 实现两阶段自适应有界正整数随机步长 LSB 嵌入、动态容量计算、同密钥提取及空密钥/错误密钥安全防护（必做实验四）
-- [ ] 3.3 [成员B] 编写 `tests/lsb-keyed-interval.test.ts` 单元测试，验证同密钥精确恢复、异密钥/异步长参数失步、严格递增无碰撞及接近满载不越界
-- [ ] 3.4 [成员B] 在 `src/experiments/metrics.ts` 实现图像 MSE、PSNR、修改载体字节数/占比、比特误码率（BER）、字节匹配率与 LSB 差异掩码计算模块
-- [ ] 3.5 [成员B] 在 `src/experiments/noise.ts` 实现可控随机种子、覆盖率与微幅度（保持 `PSNR >= 35 dB`）的纯字节随机噪声注入及提取对比功能（必做实验一）
-- [ ] 3.6 [成员B] 在 `src/experiments/jpeg-compare.ts` 与 `src/experiments/crop.ts` 实现外部“画图”JPEG 转存回 24 位 BMP 的容错提取对比器（必做实验二）和纯二进制 BMP 上/下/左/右剪裁器（自动重算行对齐与重写文件头，必做实验三），并完成 `tests/experiments.test.ts` 单元测试
+- [x] 3.1 [成员B] 在 `src/core/prng-hash.ts` 实现纯 TypeScript 手写 SHA-256 种子派生与 SplitMix32 确定性伪随机数发生器（不依赖外部密码学包）
+- [x] 3.2 [成员B] 在 `src/core/lsb-keyed-interval.ts` 实现两阶段自适应有界正整数随机步长 LSB 嵌入、动态容量计算、同密钥提取及空密钥/错误密钥安全防护（必做实验四）
+- [x] 3.3 [成员B] 编写 `tests/lsb-keyed-interval.test.ts` 单元测试，验证同密钥精确恢复、异密钥/异步长参数失步、严格递增无碰撞及接近满载不越界
+- [x] 3.4 [成员B] 在 `src/experiments/metrics.ts` 实现图像 MSE、PSNR、修改载体字节数/占比、比特误码率（BER）、字节匹配率与 LSB 差异掩码计算模块
+- [x] 3.5 [成员B] 在 `src/experiments/noise.ts` 实现可控随机种子、覆盖率与微幅度（保持 `PSNR >= 35 dB`）的纯字节随机噪声注入及提取对比功能（必做实验一）
+- [x] 3.6 [成员B] 在 `src/experiments/jpeg-compare.ts` 与 `src/experiments/crop.ts` 实现外部“画图”JPEG 转存回 24 位 BMP 的容错提取对比器（必做实验二）和纯二进制 BMP 上/下/左/右剪裁器（自动重算行对齐与重写文件头，必做实验三），并完成 `tests/experiments.test.ts` 单元测试
 
 ## 4. 阶段 M1（并行线三 — 成员 C）：Web 工作台界面、可视化视图与报告导出
 
